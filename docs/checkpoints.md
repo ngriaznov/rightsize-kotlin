@@ -538,7 +538,7 @@ msb can swap directories on atomically; where it can't, msb fails with `atomic s
 unavailable`.
 
 Checkpoints and archives made by earlier rightsize releases (msb 0.7.x) are not supported on msb
-0.8.1: take them again.
+0.8: take them again.
 
 ### Archive size expectations
 

@@ -7,7 +7,23 @@ reaches its first tagged release.
 
 ## [Unreleased]
 
-Nothing yet.
+### Changed
+
+- **The pinned msb is now 0.8.4** (was 0.8.1), so this release is 0.8.4. The msb commands,
+  output and error messages this library drives are unchanged. What you may notice:
+
+  - An image that msb 0.8.1 cached is checked against its registry once on its first use
+    under 0.8.4, because msb now records how each cached image was fetched. Layers already
+    on disk are reused. A host that runs offline, or behind a registry rate limit, needs one
+    online run per image after upgrading, and an image from a registry that needs
+    credentials is no longer used from the cache without asking the registry.
+  - Removing a checkpoint, and stopping or removing a container, now also frees checkpoint
+    data that no checkpoint uses any more.
+  - Guest UDP traffic that only a hostname rule allows is now dropped (msb's strict hostname
+    mode, on by default). The UDP links between containers use host-gateway rules and are
+    not affected.
+  - A file copied into a container over an existing read-only path no longer fails, and
+    `/dev/fuse` and `/dev/net/tun` are usable by non-root users in the guest.
 
 ## [0.8.1] - 2026-11-23
 
