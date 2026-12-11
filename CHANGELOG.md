@@ -7,7 +7,21 @@ reaches its first tagged release.
 
 ## [Unreleased]
 
-Nothing yet.
+### Changed
+
+- **The pinned msb is now 0.8.5** (was 0.8.4), so this release is 0.8.5. The msb commands,
+  output and error messages this library drives are unchanged, and msb 0.8.5 shares an
+  `MSB_HOME` with the msb 0.8.4 that rightsize 0.8.4 provisions. What you may notice:
+
+  - On Windows, when a test runner's job object forbids leaving it (as Gradle and cargo do),
+    msb now starts a restored sandbox inside that job instead of failing with `Access is
+    denied`, so the restore broker should rarely be needed. A CI job set to kill its
+    processes when it closes now also stops restored sandboxes when the test process ends.
+  - A restored container's published ports are bound again when it becomes active. If
+    another process takes one of those ports in that short gap, the container stops right
+    after starting.
+  - Fewer `database error` retries when many containers start at once, and no more exec
+    stalls on workloads that print continuously.
 
 ## [0.8.4] - 2026-12-05
 
