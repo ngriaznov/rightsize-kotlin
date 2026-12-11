@@ -7,6 +7,10 @@ reaches its first tagged release.
 
 ## [Unreleased]
 
+Nothing yet.
+
+## [0.8.5] - 2026-12-11
+
 ### Changed
 
 - **The pinned msb is now 0.8.5** (was 0.8.4), so this release is 0.8.5. The msb commands,
@@ -1267,7 +1271,8 @@ Initial public release.
   exactly once; any other failure, or a second failure after the heal,
   propagates unchanged.
 
-[Unreleased]: https://github.com/ngriaznov/rightsize-kotlin/compare/v0.8.4...HEAD
+[Unreleased]: https://github.com/ngriaznov/rightsize-kotlin/compare/v0.8.5...HEAD
+[0.8.5]: https://github.com/ngriaznov/rightsize-kotlin/compare/v0.8.4...v0.8.5
 [0.8.4]: https://github.com/ngriaznov/rightsize-kotlin/compare/v0.8.1...v0.8.4
 [0.8.1]: https://github.com/ngriaznov/rightsize-kotlin/compare/v0.7.18...v0.8.1
 [0.7.18]: https://github.com/ngriaznov/rightsize-kotlin/compare/v0.7.17...v0.7.18
