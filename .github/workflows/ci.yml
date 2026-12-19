@@ -37,7 +37,15 @@ jobs:
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
+      # No Gradle home cache in this job. setup-gradle saves the Gradle home even when
+      # the build fails: a run that could not resolve the nmcp settings plugin from the
+      # Gradle Plugin Portal saved an almost empty home (14 KiB), and every later run
+      # restored it and failed the same plugin lookup within seconds, while a fresh home
+      # resolved it fine. This job now resolves its dependencies fresh each time, which
+      # costs about a minute on a long job.
       - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-disabled: true
       # Image-cache warming is incremental: registries rate-limit the runners'
       # shared IPs, so each run restores the newest prior cache, pulls what the
       # quota allows, and saves its grown copy even on failure — after a few
