@@ -7,7 +7,14 @@ reaches its first tagged release.
 
 ## [Unreleased]
 
-Nothing yet.
+### Changed
+
+- **The pinned msb is now 0.8.6** (was 0.8.5), so this release is 0.8.6. The msb commands,
+  output and error messages this library drives are unchanged, and msb 0.8.6 shares an
+  `MSB_HOME` with the msb 0.8.5 that rightsize 0.8.5 provisions. What you may notice:
+  image pulls now retry on their own when a registry or its token service briefly fails or
+  rate-limits (HTTP 408, 429 and most 5xx), so fewer containers fail to start against a
+  busy registry. Authentication errors and missing images still fail at once.
 
 ## [0.8.5] - 2026-12-11
 
